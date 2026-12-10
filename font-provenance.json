@@ -1,0 +1,88 @@
+{
+  "note": "Original, unmodified WOFF2 files from pinned Fontsource npm tarballs; verified against npm SHA-512 integrity. CSS exposes only requested weight ranges. Arabic fonts use Arabic subsets; use Manrope as Latin fallback.",
+  "sources": [
+    {
+      "package": "@fontsource-variable/noto-kufi-arabic",
+      "version": "5.3.0",
+      "tarball": "https://registry.npmjs.org/@fontsource-variable/noto-kufi-arabic/-/noto-kufi-arabic-5.3.0.tgz",
+      "integrity": "sha512-I2VKOHPcXg2ltFjSnVY7tfhI/gpWl+kuKzDdC8mv9lSlNQOgbSZBbKSrARDNVJ/d4tWS5ma1POH6OczJV9HL5w==",
+      "licenseFile": "noto-kufi-arabic-OFL.txt",
+      "files": [
+        {
+          "file": "noto-kufi-arabic-arabic-wght-normal.woff2",
+          "bytes": 123688,
+          "sha256": "01290c72f7179c551d8eef0b5e190615b082a5876e3abacca88e341e0e1fafe9",
+          "weightClass": 400,
+          "glyphCount": 1336,
+          "axes": {
+            "wght": [
+              100.0,
+              400.0,
+              900.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "package": "@fontsource/ibm-plex-sans-arabic",
+      "version": "5.3.0",
+      "tarball": "https://registry.npmjs.org/@fontsource/ibm-plex-sans-arabic/-/ibm-plex-sans-arabic-5.3.0.tgz",
+      "integrity": "sha512-ZZ4g+JDgQY0NqSh4o0MNWU1sHQmtcee1g++aKAwyJvZxnT5y51JXsN1cIXnaQaMd40dcbK6QFYa+Z1LbaiNuqA==",
+      "licenseFile": "ibm-plex-sans-arabic-OFL.txt",
+      "files": [
+        {
+          "file": "ibm-plex-sans-arabic-arabic-400-normal.woff2",
+          "bytes": 42848,
+          "sha256": "6010e7fd0dce5d527583951750728cbe3c895efbd16aa0f809ab8c824878c9d8",
+          "weightClass": 400,
+          "glyphCount": 1304
+        },
+        {
+          "file": "ibm-plex-sans-arabic-arabic-500-normal.woff2",
+          "bytes": 45296,
+          "sha256": "90aef64fea9794f232332e907d45810ab268d1a11721340025eba2a2cdb36d5c",
+          "weightClass": 500,
+          "glyphCount": 1299
+        },
+        {
+          "file": "ibm-plex-sans-arabic-arabic-600-normal.woff2",
+          "bytes": 45688,
+          "sha256": "16734a5adb27b0f363e566cbbeacec480da0dc0baa19c8f0053251c2e2bc0eac",
+          "weightClass": 600,
+          "glyphCount": 1299
+        },
+        {
+          "file": "ibm-plex-sans-arabic-arabic-700-normal.woff2",
+          "bytes": 44280,
+          "sha256": "04c730b4292731ccedadd5bd80756124364ae4923895145d9cd7b1f28e443de1",
+          "weightClass": 700,
+          "glyphCount": 1299
+        }
+      ]
+    },
+    {
+      "package": "@fontsource-variable/manrope",
+      "version": "5.3.1",
+      "tarball": "https://registry.npmjs.org/@fontsource-variable/manrope/-/manrope-5.3.1.tgz",
+      "integrity": "sha512-peGaIsohmesB/0dtQVPnsAIbhD6al1CADc3DBs/wEdZ9r0gutx0VHXCTmicPx4f0nwS3UXg4WZbrmR5RmSx1aw==",
+      "licenseFile": "manrope-OFL.txt",
+      "files": [
+        {
+          "file": "manrope-latin-wght-normal.woff2",
+          "bytes": 24532,
+          "sha256": "8c2def024c1bf31aacf3624ae3c4d701269b4ec3dc765c04830839f0d36b2d9e",
+          "weightClass": 200,
+          "glyphCount": 282,
+          "axes": {
+            "wght": [
+              200.0,
+              200.0,
+              800.0
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

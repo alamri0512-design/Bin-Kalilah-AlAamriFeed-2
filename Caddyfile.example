@@ -1,0 +1,16 @@
+# Requires Caddy 2.8+. Supply each variable through the service's environment.
+# Do not expose TCP port 4173 to the network. Keep both domains on HTTPS.
+{$AEGIS_PUBLIC_HOST} {
+	@owner_api path /api/owner /api/owner/*
+	respond @owner_api 404
+	reverse_proxy 127.0.0.1:4173
+}
+
+{$AEGIS_OWNER_HOST} {
+	basic_auth {
+		{$AEGIS_GATE_USER} {$AEGIS_GATE_BCRYPT}
+	}
+	reverse_proxy 127.0.0.1:4173 {
+		header_up -Authorization
+	}
+}

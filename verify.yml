@@ -1,0 +1,40 @@
+name: Verify Aegis preview
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: '.nvmrc'
+          package-manager-cache: false
+      - run: npm ci
+      - name: Verify without storing an artifact
+        if: github.ref != 'refs/heads/main' || github.event_name == 'pull_request' || github.event.repository.private != true
+        run: npm run verify:preview
+      - name: Prepare private preview build
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.event.repository.private == true
+        run: npm run artifact:preview
+      - name: Keep private build for review (no deployment)
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.event.repository.private == true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: aegis-preview-review-${{ github.sha }}
+          path: |
+            release-review/aegis-preview-review.tgz
+            release-review/aegis-preview-review.tgz.sha256
+          if-no-files-found: error
+          retention-days: 7
